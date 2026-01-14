@@ -1,0 +1,29 @@
+# Node modules
+node_modules/
+Dashboard/node_modules/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment files
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Distribution / build
+dist/
+build/
+Dashboard/dist/

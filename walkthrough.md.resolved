@@ -1,0 +1,37 @@
+# Walkthrough: Alpha and Beta Calculation for MedLife (M.RO)
+
+I have successfully implemented the calculation of Alpha and Beta for MedLife stock (M.RO) relative to the **BET Index** and the **S&P 500**.
+
+## Implementation Details
+
+- **Script**: Created [calculate_alpha_beta.py](file:///Users/justingheorghe/Documents/Software%20Projects/Other/FABBV%20pt.%202/calculate_alpha_beta.py) to perform:
+    - Data loading from local CSV for MedLife.
+    - Automated index data download via `yfinance`.
+    - Data alignment (handling dates where only one market was open).
+    - Statistical calculation of Beta (regression slope) and Alpha (intercept/excess return).
+
+## Results
+
+| Metric | BET Index (`^BETI`) | S&P 500 (`^GSPC`) |
+| :--- | :--- | :--- |
+| **Beta** | **0.3249** | **0.2294** |
+| **Daily Alpha** | 0.2292% | 0.0955% |
+| **Annualized Alpha** | **78.05%** | **27.20%** |
+| **Aligned Days** | 164 | 1206 |
+
+> [!NOTE]
+> The BET Index data from `yfinance` using ticker `^BETI` has limited historical depth (164 aligned days), whereas the S&P 500 comparison covers the full 5-year period (1206 aligned days).
+
+## Verification Steps
+1.  **Data Alignment**: Verified that only dates present in both the stock and market data were used.
+2.  **Calculation Logic**: Used the standard formula for Beta: $Cov(r_s, r_m) / Var(r_m)$.
+3.  **Alpha Normalization**: Calculated daily alpha and annualized it using 252 trading days.
+
+```python
+# Segment of the logic used
+covariance_matrix = np.cov(aligned_data['Stock'], aligned_data['Market'])
+beta = covariance_matrix[0, 1] / covariance_matrix[1, 1]
+mean_stock = aligned_data['Stock'].mean()
+mean_market = aligned_data['Market'].mean()
+alpha_daily = mean_stock - beta * mean_market
+```
